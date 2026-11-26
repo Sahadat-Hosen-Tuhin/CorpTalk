@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import toast from 'react-hot-toast';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import AuthCard from '../components/AuthCard.jsx';
@@ -10,7 +11,6 @@ import { getAuthErrorMessage, useAuthStore } from '../stores/authStore.js';
 import { loginSchema } from '../validators/authSchemas.js';
 
 function Login() {
-  const [formError, setFormError] = useState('');
   const [verificationRequired, setVerificationRequired] = useState(false);
   const [loading, setLoading] = useState(false);
   const login = useAuthStore((state) => state.login);
@@ -25,8 +25,12 @@ function Login() {
     formState: { errors },
   } = useForm({ resolver: zodResolver(loginSchema), defaultValues: { email: '', password: '' } });
 
+  useEffect(() => {
+    if (location.state?.logoutError) toast.error(location.state.logoutError);
+    if (sessionRestoreError) toast.error(sessionRestoreError);
+  }, [location.state?.logoutError, sessionRestoreError]);
+
   const onSubmit = async (values) => {
-    setFormError('');
     setVerificationRequired(false);
     setLoading(true);
     try {
@@ -35,7 +39,7 @@ function Login() {
     } catch (error) {
       const message = getAuthErrorMessage(error);
       setVerificationRequired(error.response?.data?.error?.code === 'EMAIL_NOT_VERIFIED');
-      setFormError(message);
+      toast.error(message);
     } finally {
       setLoading(false);
     }
@@ -48,8 +52,6 @@ function Login() {
       description="Use your work email to continue to your workspace."
     >
       <div className="space-y-5">
-        <FormAlert>{location.state?.logoutError}</FormAlert>
-        <FormAlert>{sessionRestoreError}</FormAlert>
         <FormAlert success>
           {location.state?.passwordReset
             ? 'Your password was reset. Sign in with your new password.'
@@ -58,7 +60,6 @@ function Login() {
         <FormAlert success={Boolean(verified)}>
           {verified ? 'Your email is verified. You can sign in now.' : null}
         </FormAlert>
-        <FormAlert>{formError}</FormAlert>
         {verificationRequired && (
           <Link
             to="/verify-email"

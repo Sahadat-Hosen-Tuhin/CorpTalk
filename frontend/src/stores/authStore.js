@@ -5,6 +5,11 @@ let initializationRequest;
 
 const getErrorMessage = (error) =>
   error.response?.data?.error?.message ||
+  (error.response?.status === 429
+    ? 'Too many attempts. Please wait a moment before trying again.'
+    : error.response
+      ? 'We could not complete your request. Please try again.'
+      : null) ||
   error.message ||
   'Something went wrong. Please try again.';
 
