@@ -95,17 +95,9 @@ function AppLayout() {
 
   useEffect(() => {
     const root = document.documentElement;
-    const theme = user?.settings?.theme || 'system';
-    const applyTheme = (systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches) => {
-      root.classList.toggle('dark', theme === 'dark' || (theme === 'system' && systemDark));
-      root.classList.toggle('light', theme === 'light');
-    };
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleThemeChange = (event) => applyTheme(event.matches);
-    applyTheme();
-    mediaQuery.addEventListener('change', handleThemeChange);
-    return () => mediaQuery.removeEventListener('change', handleThemeChange);
-  }, [user?.settings?.theme]);
+    root.classList.remove('dark');
+    root.classList.add('light');
+  }, []);
 
   useEffect(() => {
     if (!user?.id) return undefined;

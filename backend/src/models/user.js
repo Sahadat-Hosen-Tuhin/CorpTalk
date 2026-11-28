@@ -129,8 +129,8 @@ const userSchema = new Schema(
     settings: {
       theme: {
         type: String,
-        enum: ['light', 'dark', 'system'],
-        default: 'system',
+        enum: ['light'],
+        default: 'light',
       },
       notificationsEnabled: {
         type: Boolean,

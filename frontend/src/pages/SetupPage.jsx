@@ -28,7 +28,7 @@ function SetupPage() {
       allowFriendRequests: user.privacy?.allowFriendRequests !== false,
     },
     settings: {
-      theme: user.settings?.theme || 'system',
+      theme: 'light',
       notificationsEnabled: user.settings?.notificationsEnabled !== false,
       language: user.settings?.language || 'en',
       timezone: user.settings?.timezone || 'UTC',
@@ -259,7 +259,7 @@ function SetupPage() {
               ['profileVisibility', 'Profile visibility', ['everyone', 'friends']],
               ['lastSeenVisibility', 'Last seen visibility', ['everyone', 'friends', 'nobody']],
               ['callPermission', 'Who can call me', ['everyone', 'friends', 'nobody']],
-              ['theme', 'Appearance', ['system', 'light', 'dark']],
+              ['theme', 'Appearance', ['light']],
               ['language', 'Language', ['en', 'bn']],
             ].map(([key, label, options]) => {
               const section = key === 'theme' || key === 'language' ? 'settings' : 'privacy';

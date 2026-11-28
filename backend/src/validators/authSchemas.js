@@ -70,7 +70,7 @@ const preferencesSchema = z
       .optional(),
     settings: z
       .object({
-        theme: z.enum(['light', 'dark', 'system']).optional(),
+        theme: z.enum(['light']).optional(),
         notificationsEnabled: z.boolean().optional(),
         timezone: z.string().trim().min(1).max(64).optional(),
         language: z.string().trim().min(2).max(16).optional(),

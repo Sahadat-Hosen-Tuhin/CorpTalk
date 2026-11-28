@@ -87,36 +87,6 @@
   background: var(--bg);
 }
 
-:root.dark {
-  color-scheme: dark;
-  --bg: #1f1f1f;
-  --bg-subtle: #252525;
-  --surface: #2e2e2e;
-  --border: #3d3d3d;
-  --text: #e3e3e3;
-  --text-muted: #8f8f8f;
-  --heading: #ffffff;
-  --brand-secondary: #c4c4c4;
-  --brand-primary-soft: #3a2a14;
-  --brand-primary-text: #fa9a2e;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not(.light) {
-    color-scheme: dark;
-    --bg: #1f1f1f;
-    --bg-subtle: #252525;
-    --surface: #2e2e2e;
-    --border: #3d3d3d;
-    --text: #e3e3e3;
-    --text-muted: #8f8f8f;
-    --heading: #ffffff;
-    --brand-secondary: #c4c4c4;
-    --brand-primary-soft: #3a2a14;
-    --brand-primary-text: #fa9a2e;
-  }
-}
-
 * {
   box-sizing: border-box;
 }
@@ -164,11 +134,6 @@ a {
 .dashboard-icon-blue {
   color: var(--info);
   background: rgb(47 123 217 / 10%);
-}
-
-:root.dark .dashboard-icon-violet {
-  color: #c4b2ec;
-  background: #322942;
 }
 
 .app-header-nav {
